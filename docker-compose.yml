@@ -1,0 +1,15 @@
+services:
+  outline-mcp:
+    build: .
+    container_name: outline-mcp
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      OUTLINE_URL: ${OUTLINE_URL}
+      OUTLINE_API_TOKEN: ${OUTLINE_API_TOKEN}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
